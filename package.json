@@ -1,0 +1,28 @@
+{
+  "name": "screen-voice-app",
+  "version": "0.1.0",
+  "description": "Screen-aware voice assistant with Groq vision + Azure speech",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "npm run build && electron .",
+    "dev": "npm run build && electron . --dev",
+    "dist": "npm run build && electron-builder"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "electron": "^31.0.0",
+    "electron-builder": "^24.0.0",
+    "typescript": "^5.5.0"
+  },
+  "dependencies": {
+    "openai": "^4.60.0",
+    "speechstate": "^2.18.0",
+    "xstate": "^5.21.0"
+  },
+  "build": {
+    "appId": "com.example.screenvoiceapp",
+    "files": ["dist/**/*", "src/renderer/index.html"],
+    "mac": { "category": "public.app-category.utilities" }
+  }
+}

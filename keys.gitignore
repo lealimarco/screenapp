@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.env
+keys.local.ts
+*.log
+.DS_Store

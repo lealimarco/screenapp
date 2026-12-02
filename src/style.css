@@ -1,0 +1,966 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.2;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  /* REMOVE THIS: background-color: #242424; */
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* =============================== */
+/* 🔸 PAGE BACKGROUND - ORIGINAL COLORS */
+/* =============================== */
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  width: 100vw; 
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background: transparent;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/wind.gif'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1; /* Full opacity - original colors */
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+/* =============================== */
+/* 🔸 MAIN CONTAINER - CENTERED */
+/* =============================== */
+#app {
+  width: 100vw;
+  height: 100vh;
+  margin: 0 auto;
+  padding: 0.5rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: transparent;
+}
+
+.main-container {
+  max-width: 100%; /* Changed from 450px to 100% */
+  width: 100%;
+  margin: 0 auto;
+  padding: 5px 10px; /* Add small padding for breathing room */
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  background: transparent;
+}
+
+/* =============================== */
+/* 🔸 CORE QUESTION - BIGGER, BOLD, BLACK EDGE, YELLOW INSIDE */
+/* =============================== */
+.core-question-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto 20px auto;
+  padding: 5px 0;
+  display: flex;
+  flex-direction: column;  /* CHANGE THIS FROM 'flex' to 'column' */
+  align-items: center;     /* ADD THIS to center children */
+  justify-content: center;
+  box-sizing: border-box;
+  white-space: normal;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.core-question-text {
+  font-size: 1.2em;
+  font-weight: 700;
+  color: #e7d58b;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  text-align: center;
+  max-width: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  line-height: 1.3;
+  display: block;
+}
+
+.core-question-subtext {
+  font-size: 0.7em;
+  font-weight: 600;
+  color: #e7d58b;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: center;
+  max-width: 100%;
+  width: 100%;
+  padding: 8px 0 0 0;  /* INCREASED top padding for spacing */
+  margin: 0;
+  background: transparent;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+  line-height: 1.2;
+  opacity: 0.9;
+  display: none; /* Hidden by default */
+}
+
+/* Optional: Adjust spacing when minimized bot */
+.main-container.has-minimized-bot .core-question-subtext {
+  font-size: 0.9em; /* To adjust the dimension of ther SUBTITLE */
+  padding: 8px 0 0 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .core-question-subtext {
+    font-size: 0.65em;
+  }
+}
+
+@media (max-width: 480px) {
+  .core-question-subtext {
+    font-size: 0.6em;
+  }
+}
+
+/* When minimized - keep text close to edges too */
+.main-container.has-minimized-bot .core-question-container {
+  margin: 0 auto 30px auto;
+  position: relative;
+  transform: none;
+  padding: 0; /* Remove padding */
+  width: 100%;
+}
+
+.main-container.has-minimized-bot .core-question-text {
+  font-size: 2.2em;
+  text-align: center;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.3;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+
+/* =============================== */
+/* 🔸 BOT STATUS - SMALLER GIF AND CENTERED */
+/* =============================== */
+.bot-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 10px auto;
+  padding: 5px;
+  border-radius: 12px;
+  background: transparent; 
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* Start minimized by default */
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: auto;
+  transform: scale(0.7);
+  opacity: 0.9;
+}
+
+.bot-image-container {
+  width: 80px;  /* Start with minimized size */
+  height: auto;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: none;
+}
+
+.bot-image {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: none; /* Changed from block to none */
+  border: none;
+  border-radius: 8px;
+  transition: all 0.3s ease-in-out;
+  filter: drop-shadow(0 0 10px rgba(231, 213, 139, 0.3));
+}
+
+.status-text {
+  font-weight: bold;
+  font-size: 11px;
+  text-align: center;
+  min-height: 18px;
+  padding: 2px 8px;
+  margin: 0;
+  border-radius: 25px;
+  background: transparent;
+  backdrop-filter: none;
+  display: inline-block;
+  max-width: 100%;
+  word-break: break-word;
+  white-space: nowrap;
+  line-height: 1.4;
+  border: none;
+  color: #fff;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+  letter-spacing: 0.3px;
+}
+
+/* Remove the minimized class since it's now the default */
+.bot-status.minimized {
+  /* This can be empty or removed */
+}
+
+/* Add a class for when we want the bot in the center (before click) */
+.bot-status.center {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  transform: scale(1);
+  opacity: 1;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.bot-status.center .bot-image-container {
+  width: 200px;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.bot-status.center .bot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+}
+
+.bot-status.center .status-text {
+  font-size: 14px;
+  padding: 6px 15px;
+  background: rgba(26, 26, 46, 0.8);
+  backdrop-filter: blur(3px);
+  border: 1px solid #e7d58b;
+  color: #fff;
+  text-shadow: none;
+}
+
+/* =============================== */
+/* 🔸 MICROPHONE STATUS - BEFORE CLICK */
+/* =============================== */
+.mic-status-container {
+  position: fixed;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  padding: 10px 20px;
+  background: transparent;
+  width: fit-content;
+  max-width: 90%;
+  text-align: center;
+  z-index: 100;
+}
+
+#mic-status {
+  margin: 0;
+  font-size: 1.1em;
+  font-weight: 500;
+  color: #000; /* Black text */
+  text-shadow: 
+    -0.5px -0.5px 0 #fff,
+    0.5px -0.5px 0 #fff,
+    -0.5px 0.5px 0 #fff,
+    0.5px 0.5px 0 #fff; /* White edge for visibility */
+  white-space: nowrap;
+}
+
+.mic-state {
+  font-weight: 500;
+  padding: 0;
+  background: transparent;
+  display: inline-block;
+  font-size: 1.1em;
+  white-space: nowrap;
+  border: none;
+  color: #4CAF50; /* Green for allowed */
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000; /* Black edge for colored text */
+}
+
+/* =============================== */
+/* 🔸 QUESTION COUNTER - BELOW STATUS TEXT, SAME SIZE */
+/* =============================== */
+.question-counter-container {
+  margin-top: -20px;
+  text-align: center;
+  width: 100%;
+  display: none; /* Hide by default */
+}
+
+/* Show when needed - this will be overridden by JavaScript */
+.question-counter-container[style*="display: block"] {
+  display: block;
+}
+
+#question-counter {
+  font-size: 14px; /* Same as status-text */
+  font-weight: 500;
+  color: #fff;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000; /* Black edge */
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  opacity: 0.9;
+}
+
+#question-counter span {
+  font-weight: 600;
+  color: #e7d58b; /* Yellow for the number */
+  margin: 0 2px;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000; /* Black edge for yellow text */
+}
+
+
+
+
+/* =============================== */
+/* 🔸 TIMER - CENTERED */
+/* =============================== */
+.timer-container {
+  display: none;
+  margin: 15px auto;
+  width: 90px;
+  height: 90px;
+  position: relative;
+}
+
+.timer-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.timer-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* This makes 0deg at the top */
+}
+
+.timer-bg {
+  fill: none;
+  stroke: #333;
+  stroke-width: 5;
+}
+
+.timer-progress {
+  fill: none;
+  stroke: #e7d58b;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s linear; /* Smooth transition */
+  stroke-dasharray: 283; /* Circumference: 2 * π * 45 ≈ 283 */
+  stroke-dashoffset: 0; /* Start full circle (0 means full, 283 means empty) */
+}
+
+.timer-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 22px;
+  font-weight: bold;
+  color: #e7d58b;
+  background: rgba(26, 26, 46, 0.9);
+  padding: 4px 8px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  white-space: nowrap;
+}
+
+/* =============================== */
+/* 🔸 TRANSCRIPT - TRANSPARENT BACKGROUND */
+/* =============================== */
+
+.transcript-container h3 {
+  margin: 0 0 10px 0;
+  color: #4CAF50;
+  font-size: 1.2em;
+  text-align: center;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.transcript-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.transcript-text {
+  background: transparent; /* Changed from rgba(0, 0, 0, 0.3) */
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  font-size: 16px;
+  line-height: 1.5;
+  max-height: 150px;
+  overflow-y: auto;
+  text-align: center;
+  word-wrap: break-word;
+  border: transparent;
+  width: 100%;
+  box-sizing: border-box;
+  color: #fff;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.transcript-input {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.3); /* Changed from rgba(0, 0, 0, 0.3) */
+  color: white;
+  border: 2px solid #2e2c2c;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+  resize: vertical;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.transcript-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+}
+
+/* =============================== */
+/* 🔸 IMAGE DESCRIPTION - CENTERED */
+/* =============================== */
+.image-description-container {
+  width: 100%;
+  max-width: 400px;
+  margin: 15px auto;
+  padding: 10px;
+  background: rgba(26, 26, 46, 0.7);
+  backdrop-filter: blur(3px);
+  border-radius: 16px;
+  border: 2px solid #646cff;
+  animation: slideIn 0.5s ease-out;
+}
+
+.description-image {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* =============================== */
+/* 🔸 I'M READY BUTTON - MATCHING CORE QUESTION STYLE */
+/* =============================== */
+#counter {
+  font-size: 1.2em;
+  padding: 12px 24px;
+  background: transparent; /* Transparent background */
+  border: 2px solid #e7d58b; /* Yellow border */
+  color: #e7d58b; /* Yellow text */
+  margin: 20px auto;
+  border-radius: 0; /* Square corners */
+  display: block;
+  width: fit-content;
+  font-weight: 700; /* Bolder to match core question */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000; /* Black edge like core question */
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(231, 213, 139, 0.2);
+}
+
+#counter:hover {
+  background: #e7d58b; /* Yellow background on hover */
+  color: #000; /* Black text on hover */
+  border-color: #000; /* Black border on hover */
+  text-shadow: none; /* Remove text shadow on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(231, 213, 139, 0.4);
+}
+
+#counter:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(231, 213, 139, 0.3);
+}
+
+.transcript-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  min-width: 100px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.yes-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.no-btn {
+  background: #ff4444;
+  color: white;
+}
+
+.edit-btn, .save-btn {
+  background: #FF9800;
+  color: white;
+}
+
+/* =============================== */
+/* 🔸 ANIMATIONS */
+/* =============================== */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =============================== */
+/* 🔸 RESPONSIVE DESIGN - KEEP CENTERING */
+/* =============================== */
+
+@media (max-width: 800px) {
+  .bot-image-container {
+    width: 180px; /* Even smaller on mobile */
+    height: 270px;
+  }
+  
+  .main-container {
+    max-width: 400px;
+  }
+  
+  .core-question-text {
+    font-size: 1.1em;
+  }
+}
+
+@media (max-width: 600px) {
+  .bot-image-container {
+    width: 160px;
+    height: 240px;
+  }
+  
+  h1 {
+    font-size: 1.6em;
+  }
+  
+  .main-container {
+    max-width: 380px;
+  }
+  
+  .status-text {
+    font-size: 12px;
+  }
+  
+  .core-question-text {
+    font-size: 1em;
+  }
+  
+  .transcript-container {
+    max-width: 350px;
+    padding: 15px;
+  }
+  
+  .transcript-btn {
+    padding: 8px 16px;
+    min-width: 80px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bot-image-container {
+    width: 140px;
+    height: 210px;
+  }
+  
+  h1 {
+    font-size: 1.4em;
+    margin-bottom: 5px;
+  }
+  
+  .main-container {
+    max-width: 320px;
+    padding: 3px;
+  }
+  
+  .status-text {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+  
+  .core-question-container {
+    padding: 12px 15px;
+    margin-bottom: 10px;
+  }
+  
+  .core-question-text {
+    font-size: 0.95em;
+  }
+  
+  #counter {
+    font-size: 1em;
+    padding: 0.5em 1.5em;
+  }
+  
+  .timer-container {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .timer-text {
+    font-size: 16px;
+  }
+  
+  .transcript-container {
+    max-width: 280px;
+    padding: 12px;
+  }
+  
+  .transcript-text {
+    font-size: 14px;
+    padding: 10px;
+    max-height: 120px;
+  }
+  
+  .transcript-btn {
+    padding: 6px 12px;
+    min-width: 70px;
+    font-size: 13px;
+  }
+}
+
+
+
+/* =============================== */
+/* 🔸 USER NAME MODAL - TRANSPARENT BACKGROUND */
+/* =============================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* Lighter overlay to see background */
+  backdrop-filter: blur(3px); /* Minimal blur */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  transition: opacity 0.3s ease;
+}
+
+.modal-content {
+  background: transparent; /* Completely transparent */
+  backdrop-filter: none;
+  padding: 40px;
+  text-align: center;
+  max-width: 450px;
+  width: 90%;
+  border: none;
+  box-shadow: none;
+  animation: modalFadeIn 0.5s ease;
+}
+
+.modal-gif-container {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 20px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: transparent;
+  border: 2px solid rgba(231, 213, 139, 0.5);
+  box-shadow: 0 0 20px rgba(231, 213, 139, 0.3);
+}
+
+.modal-gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content h2 {
+  color: #e7d58b;
+  margin-bottom: 15px;
+  font-size: 1.8em;
+  font-weight: 600;
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+  background: transparent;
+}
+
+.modal-content p {
+  color: #fff;
+  margin-bottom: 25px;
+  font-size: 1.1em;
+  line-height: 1.4;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+  background: transparent;
+}
+
+#user-name-input {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 10px;
+  border: 2px solid #e7d58b;
+  background: rgba(0, 0, 0, 0.4); /* Semi-transparent */
+  color: #fff;
+  margin-bottom: 25px;
+  text-align: center;
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  backdrop-filter: blur(2px);
+}
+
+#user-name-input:focus {
+  outline: none;
+  border-color: #ffd700;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 15px rgba(231, 213, 139, 0.3);
+}
+
+#user-name-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+.modal-btn {
+  padding: 12px 28px;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.confirm-btn {
+  background: transparent;
+  color: #e7d58b;
+  border: 2px solid #e7d58b;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+  flex: 1;
+  backdrop-filter: blur(2px);
+}
+
+.confirm-btn:hover {
+  background: rgba(231, 213, 139, 0.2);
+  color: #e7d58b;
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(231, 213, 139, 0.3);
+  border-color: #ffd700;
+}
+
+.confirm-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive adjustments for modal */
+@media (max-width: 600px) {
+  .modal-content {
+    padding: 30px 20px;
+    max-width: 90%;
+  }
+  
+  .modal-gif-container {
+    width: 90px;
+    height: 90px;
+  }
+  
+  .modal-content h2 {
+    font-size: 1.4em;
+  }
+  
+  .modal-content p {
+    font-size: 1em;
+  }
+  
+  #user-name-input {
+    padding: 12px;
+    font-size: 14px;
+  }
+  
+  .modal-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+
+
+/* =============================== */
+/* 🔸 FINAL SCREEN STYLES */
+/* =============================== */
+
+.final-profile {
+  display: block;           
+  font-size: 0.5em;
+  color: white;
+  line-height: 1.6;
+  margin-bottom: 0.1em;       /* reduces space after the profile */
+  margin-top: 0.5em;        
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+.final-scores {
+  display: block;           
+  font-size: 0.5em;
+  color: white;
+  line-height: 1.4;           /* tighter line spacing */
+  margin-top: 0.1em;          /* reduces space before the scores */
+  text-shadow: 
+    -0.5px -0.5px 0 #000,
+    0.5px -0.5px 0 #000,
+    -0.5px 0.5px 0 #000,
+    0.5px 0.5px 0 #000;
+}
+
+
+
